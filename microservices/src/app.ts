@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import { getCatalogProducts } from "./catalog";
+import { authPlugin } from "./auth";
 
 const CatalogProductSchema = t.Object({
   id: t.String(),
@@ -55,4 +56,4 @@ export const app = new Elysia().get(
       422: CatalogValidationErrorSchema,
     },
   },
-);
+).use(authPlugin);
