@@ -13,9 +13,9 @@ const DEMO_SESSIONS: Record<string, AuthUser> = {
   'week7-test-admin': { id: 'admin-01', role: 'admin' },
 };
 
-const DEMO_RESOURCES = [
-  { id: 'res-201', code: 'ADP-USB-C-01', name: 'USB-C Adapter' },
-  { id: 'res-202', code: 'KBD-WL-02', name: 'Wireless Keyboard' },
+const DEMO_PRODUCTS = [
+    { id: 'notebook', name: 'สมุดบันทึก', priceSatang: 12900, available: true },
+    { id: 'pen', name: 'ปากกาสีน้ำเงิน', priceSatang: 2500, available: false },
 ];
 
 export const authPlugin = new Elysia({ name: 'week7-auth' })
@@ -32,7 +32,7 @@ export const authPlugin = new Elysia({ name: 'week7-auth' })
       return { error: { code: 'UNAUTHENTICATED' } };
     }
 
-    return { data: DEMO_RESOURCES };
+    return { data: DEMO_PRODUCTS };
   })
   // Endpoint 2: ตรวจสิทธิ์ admin audit (ต้องเป็น admin เท่านั้น)
   .get('/api/v1/week7/demo/admin/audit', ({ currentUser, set }) => {
