@@ -12,6 +12,19 @@
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "test", "e2e", "*"],
-  "exclude": ["src/service-worker", "node_modules", ".svelte-kit", "build", "test-results", "playwright-report"]
+  "include": [
+    "src",
+    "test",
+    "e2e",
+    "*"
+  ],
+  "exclude": [
+    "src/service-worker",
+    "node_modules",
+    ".svelte-kit",
+    "build",
+    "test-results",
+    "playwright-report",
+    "./.svelte-kit/tsconfig.json"
+  ]
 }

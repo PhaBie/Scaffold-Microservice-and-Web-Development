@@ -20,9 +20,20 @@ test("จอแคบไม่มีการเลื่อนซ้ายข�
 
 test("Tab ตามลำดับและเห็นกรอบ focus", async ({ page }) => {
   await page.goto("/week2/index.html");
+
+  // 1. เมื่อ cart ว่าง ยังไม่มีปุ่มลบ
+  await expect(page.locator("#cart-items button")).toHaveCount(0);
+
+  // 2. กด Tab ตามลำดับจริงใน HTML (nav -> สินค้า 1 -> สินค้า 2 -> แบบฟอร์ม)
+  const addButtons = page.getByRole("button", { name: "ใส่ในตะกร้า", exact: true });
   const controls = [
     page.getByRole("link", { name: "สินค้า", exact: true }),
     page.getByRole("link", { name: "ตะกร้าตัวอย่าง", exact: true }),
+    page.getByRole("link", { name: "Shopping Cart", exact: true }),
+    page.getByLabel("จำนวนสมุดบันทึก (1–99 ชิ้น)", { exact: true }),
+    addButtons.nth(0),
+    page.getByLabel("จำนวนปากกา (1–99 ชิ้น)", { exact: true }),
+    addButtons.nth(1),
     page.getByLabel("สินค้าที่สนใจ", { exact: true }),
     page.getByLabel("จำนวนที่สนใจ", { exact: true }),
     page.getByRole("button", { name: "ทดลองส่งข้อมูล", exact: true }),
