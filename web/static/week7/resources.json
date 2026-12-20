@@ -1,0 +1,4 @@
+[
+  { "id": "1", "code": "NoteBook-01", "name": "สมุดบันทึก", "price": 25000, "isActive": true },
+  { "id": "2", "code": "Pen-01", "name": "ปากกา", "price": 12500, "isActive": false }
+]
