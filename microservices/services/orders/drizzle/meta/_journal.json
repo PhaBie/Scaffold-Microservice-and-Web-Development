@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798008960399,
+      "tag": "0000_optimal_molly_hayes",
+      "breakpoints": true
+    }
+  ]
+}
