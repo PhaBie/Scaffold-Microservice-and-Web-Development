@@ -35,9 +35,13 @@
     </ul>
   {:else if data.state === 'empty'}
     <p>ไม่พบ resources ใน mock</p>
-  {:else}
+  {:else if data.state === 'http-error'}
+    <p role="alert">{data.message}</p>
+  {:else if data.state === 'network-error'}
+    <p role="alert">{data.message}</p>
+  {:else if data.state === 'invalid-data'}
     <p role="alert">{data.message}</p>
   {/if}
 
-  <p>สถานะ demo login เปลี่ยน UI เท่านั้น ไม่ได้ป้องกันข้อมูลใน API</p>
+  <p>สถานะ demo login เปลี่ยน UI ในหน้านี้เท่านั้น ไม่ใช่การยืนยันตัวตนหรือ authorization</p>
 </main>
