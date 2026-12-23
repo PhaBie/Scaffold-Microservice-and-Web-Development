@@ -5,6 +5,7 @@
 		type OrderRequestPayload,
 		type OrderSuccessResponse
 	} from '../../lib/week8/mockCatalog';
+	import { submitOrderRequest } from '../../lib/api/week9OrdersClient';
 
 	type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -38,26 +39,6 @@
 		return { ok: true, quantity: qty };
 	}
 
-	function isOrderSuccessResponse(value: unknown): value is OrderSuccessResponse {
-		if (typeof value !== 'object' || value === null) return false;
-		const v = value as Record<string, unknown>;
-		return (
-			typeof v.orderId === 'string' &&
-			v.status === 'created' &&
-			typeof v.productId === 'string' &&
-			typeof v.productName === 'string' &&
-			typeof v.unitPrice === 'number' &&
-			typeof v.quantity === 'number' &&
-			typeof v.totalPrice === 'number'
-		);
-	}
-
-	function getErrorMessage(value: unknown): string | undefined {
-		if (typeof value !== 'object' || value === null) return undefined;
-		const error = (value as Record<string, unknown>).error;
-		return typeof error === 'string' ? error : undefined;
-	}
-
 	async function submitOrder(payload: OrderRequestPayload): Promise<void> {
 		requestCount += 1;
 		status = 'submitting';
@@ -65,49 +46,17 @@
 		errorMessage = '';
 		orderSummary = null;
 
-		try {
-			const response = await fetch('/api/week8/orders', {
-				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({
-					productId: payload.productId,
-					quantity: payload.quantity
-				})
-			});
-
-			const rawData: unknown = await response.json().catch(() => null);
-
-			if (response.status === 201 && isOrderSuccessResponse(rawData)) {
-				orderSummary = rawData;
-				status = 'success';
-				statusMessage = `สั่งซื้อสำเร็จ: ${rawData.productName} ${rawData.quantity} ชิ้น รวม ${rawData.totalPrice} สตางค์`;
-				return;
-			}
-
-			const serverError = getErrorMessage(rawData);
-
-			if (response.status === 422) {
-				status = 'error';
-				errorMessage = serverError || 'กรุณาตรวจสอบสินค้าและจำนวน';
-				statusMessage = '';
-				return;
-			}
-
-			if (response.status >= 500) {
-				status = 'error';
-				errorMessage = 'เกิดข้อผิดพลาดของระบบ (500) ข้อมูลที่กรอกถูกเก็บไว้ สามารถลองใหม่อีกครั้ง';
-				statusMessage = '';
-				return;
-			}
-
-			status = 'error';
-			errorMessage = serverError || `เกิดข้อผิดพลาด (${response.status}) กรุณาลองใหม่อีกครั้ง`;
-			statusMessage = '';
-		} catch {
-			status = 'error';
-			errorMessage = 'ไม่สามารถเชื่อมต่อเครือข่ายได้ (network error) ข้อมูลที่กรอกถูกเก็บไว้ กรุณาลองใหม่';
-			statusMessage = '';
+		const result = await submitOrderRequest(payload);
+		if (result.ok) {
+			orderSummary = result.order;
+			status = 'success';
+			statusMessage = `สั่งซื้อสำเร็จ: ${result.order.productName} ${result.order.quantity} ชิ้น รวม ${result.order.totalPrice} สตางค์`;
+			return;
 		}
+
+		status = 'error';
+		errorMessage = result.message;
+		statusMessage = '';
 	}
 
 	async function handleSubmit(event: SubmitEvent): Promise<void> {
