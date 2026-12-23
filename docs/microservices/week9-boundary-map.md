@@ -28,7 +28,7 @@
 ## Acceptance cases (สำหรับตรวจใน Action ถัดไป)
 | กรณีที่ตรวจ | ผลที่คาด | ผลจริง | สถานะ |
 | --- | --- | --- | --- |
-| ฐานข้อมูล | Catalog ใช้ `catalog.sqlite` และ Order ใช้ `orders.sqlite` แยกคนละไฟล์ | | |
-| Port | Catalog รันที่ `3101` และ Order รันที่ `3102` | | |
-| Health | `GET http://localhost:3101/health` และ `GET http://localhost:3102/health` ตอบ `200` | | |
-| ขอบเขต | ไม่เปิด DB หรือ import `schema`/`client` ข้าม Service | | |
+| ฐานข้อมูล | Catalog ใช้ `catalog.sqlite` และ Order ใช้ `orders.sqlite` แยกคนละไฟล์ | Catalog ใช้ `services/catalog/data/catalog.sqlite` (`products`) และ Order ใช้ `services/orders/data/orders.sqlite` (`orders`, `order_items`) แยกคนละไฟล์ | ผ่าน |
+| Port | Catalog รันที่ `3101` และ Order รันที่ `3102` | Catalog รันที่ port `3101` และ Order รันที่ port `3102` (`getCatalogConfig` / `getOrdersConfig`) | ผ่าน |
+| Health | `GET http://localhost:3101/health` และ `GET http://localhost:3102/health` ตอบ `200` | `curl` และเทสได้ `200 OK`: `{"status":"ok","service":"catalog","database":"catalog.sqlite"}` และ `{"status":"ok","service":"orders","database":"orders.sqlite"}` | ผ่าน |
+| ขอบเขต | ไม่เปิด DB หรือ import `schema`/`client` ข้าม Service | `bun run check` (`35 pass`, `0 fail`) ผ่าน `does not import schema or client across service boundaries` และ `creates isolated SQLite clients for each service` | ผ่าน |
